@@ -1,0 +1,18 @@
+# Données de jeu et clés : ne jamais committer
+*.nds
+*.sav
+*.dsv
+*.ml*
+*.jks
+keystore.properties
+
+# Gradle / Android
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/

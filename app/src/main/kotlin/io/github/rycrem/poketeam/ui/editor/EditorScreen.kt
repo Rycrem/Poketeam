@@ -20,10 +20,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
@@ -66,7 +66,7 @@ private enum class PendingOp(val label: String) { MOVE("Déplacer"), COPY("Copie
 fun EditorScreen(ui: AppUi, vm: AppViewModel, initialSlot: Slot?, actions: AppActions) {
     val controller = remember(ui.save) { vm.openEditor() }
     if (controller == null) {
-        Scaffold(topBar = { TopAppBar(title = { Text("Éditeur") }, navigationIcon = { IconButton(onClick = actions.back) { Icon(Icons.Filled.ArrowBack, contentDescription = "Retour") } }) }) { p ->
+        Scaffold(topBar = { TopAppBar(title = { Text("Éditeur") }, navigationIcon = { IconButton(onClick = actions.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour") } }) }) { p ->
             EmptyState("L'éditeur n'est disponible qu'avec une save chargée d'un jeu qui prend en charge l'écriture.", Modifier.padding(p))
         }
         return
@@ -93,7 +93,7 @@ fun EditorScreen(ui: AppUi, vm: AppViewModel, initialSlot: Slot?, actions: AppAc
             TopAppBar(
                 title = { Text(if (selected != null) selected!!.label() else "Éditeur de save") },
                 navigationIcon = {
-                    IconButton(onClick = { if (selected != null) selected = null else leave() }) { Icon(Icons.Filled.ArrowBack, contentDescription = "Retour") }
+                    IconButton(onClick = { if (selected != null) selected = null else leave() }) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour") }
                 },
                 actions = {
                     TextButton(onClick = controller::undo, enabled = st.canUndo) { Text("Annuler") }
@@ -216,9 +216,9 @@ private fun BoxesTab(controller: EditorController, ui: AppUi, onEdit: (Slot) -> 
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 12.dp)) {
-            IconButton(onClick = { box = (box - 1 + controller.writer.boxCount) % controller.writer.boxCount }) { Icon(Icons.Filled.KeyboardArrowLeft, contentDescription = "Boîte précédente") }
+            IconButton(onClick = { box = (box - 1 + controller.writer.boxCount) % controller.writer.boxCount }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = "Boîte précédente") }
             Text("Boîte ${box + 1}", style = MaterialTheme.typography.titleMedium)
-            IconButton(onClick = { box = (box + 1) % controller.writer.boxCount }) { Icon(Icons.Filled.KeyboardArrowRight, contentDescription = "Boîte suivante") }
+            IconButton(onClick = { box = (box + 1) % controller.writer.boxCount }) { Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = "Boîte suivante") }
         }
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp), maxItemsInEachRow = 6) {
             (0 until controller.writer.boxSize).forEach { i ->

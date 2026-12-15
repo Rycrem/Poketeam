@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
@@ -67,7 +67,7 @@ class MainActivity : ComponentActivity() {
 enum class Tab(val label: String, val icon: ImageVector) {
     TEAM("Équipe", Icons.Filled.Face),
     TYPES("Types", Icons.Filled.Star),
-    DEX("Pokédex", Icons.Filled.List),
+    DEX("Pokédex", Icons.AutoMirrored.Filled.List),
     ZONES("Zones", Icons.Filled.Place),
     ADVICE("Conseils", Icons.Filled.Info),
 }

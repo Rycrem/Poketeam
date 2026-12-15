@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
@@ -51,7 +51,7 @@ fun HistoryScreen(ui: AppUi, vm: AppViewModel, actions: AppActions) {
         topBar = {
             TopAppBar(
                 title = { Text("Historique des saves") },
-                navigationIcon = { IconButton(onClick = actions.back) { Icon(Icons.Filled.ArrowBack, contentDescription = "Retour") } },
+                navigationIcon = { IconButton(onClick = actions.back) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Retour") } },
             )
         },
     ) { padding ->

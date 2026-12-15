@@ -90,8 +90,7 @@ Toutes les versions doivent être signées avec **la même clé**, sinon Android
 1. Générez le keystore (gardez-le hors du dépôt : `*.jks` est ignoré par git) :
 
    ```bash
-   keytool -genkeypair -v -keystore poketeam-release.jks -alias poketeam \
-     -keyalg RSA -keysize 4096 -validity 36500
+   keytool -genkeypair -v -keystore poketeam-release.jks -alias poketeam -keyalg RSA -keysize 4096 -validity 36500
    ```
 
 2. Encodez-le en base64 :
@@ -99,6 +98,8 @@ Toutes les versions doivent être signées avec **la même clé**, sinon Android
    ```bash
    base64 -w0 poketeam-release.jks > keystore.b64     # Linux
    base64 -i poketeam-release.jks -o keystore.b64     # macOS
+   # Windows (PowerShell) :
+   [Convert]::ToBase64String([IO.File]::ReadAllBytes("poketeam-release.jks")) | Set-Content keystore.b64
    ```
 
 3. Dans GitHub : **Settings → Secrets and variables → Actions → New repository secret**, ajoutez :

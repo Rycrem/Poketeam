@@ -1,11 +1,23 @@
 # Poketeam
 
+![Aperçu de Poketeam : écrans Équipe, Types, Conseils et Historique des saves](docs/images/apercu.jpg)
+
 Application Android (Kotlin + Jetpack Compose, Material 3) pour analyser les jeux Pokémon DS à partir
 de **votre** ROM et de **votre** save, entièrement en local, sans serveur.
 
 Premier jeu pris en charge : **Pokémon Renegade Platinum** (ROM hack de Platine US, code `CPUE`).
 Platine US « vanilla » est aussi reconnu. L'interface est en français ; les noms tirés du jeu restent
 tels qu'ils sont dans la ROM (en anglais).
+
+> Les écrans ci-dessus sont des maquettes fidèles à l'interface, remplies avec des données d'exemple
+> (l'app n'affiche rien sans votre ROM, qui ne peut pas être fournie ici).
+
+## Installation
+
+Téléchargez `app-<version>.apk` depuis la dernière
+[Release](https://github.com/Rycrem/Poketeam/releases/latest) et installez-le sur le téléphone
+(Android 8.0 ou plus). Au premier lancement, choisissez votre ROM (`.nds`) puis, si vous voulez, votre
+save (`.sav` ou `.dsv`). Les versions suivantes s'installent ensuite par la mise à jour automatique.
 
 ## Fonctions
 
@@ -29,10 +41,14 @@ tels qu'ils sont dans la ROM (en anglais).
   save endommagée (les copies aux checksums valides sont marquées ✓).
 - **Mise à jour automatique** depuis les Releases GitHub (au plus une vérification toutes les 6 h).
 
+![Ce que fait l'app de la ROM et de la save](docs/images/rom-et-save.png)
+
 La ROM n'est jamais copiée ni stockée : elle est lue par accès aléatoire (`ParcelFileDescriptor` +
 `FileChannel`). Seules les données extraites (JSON) et une planche d'icônes (PNG) sont conservées.
 
 ## Architecture
+
+![Modules app, core et games/platinum](docs/images/architecture.png)
 
 | Module | Contenu |
 | --- | --- |
@@ -111,6 +127,14 @@ Toutes les versions doivent être signées avec **la même clé**, sinon Android
 > ⚠️ **Ne perdez jamais ce keystore ni ses mots de passe.** Sans eux, il est impossible de publier une
 > mise à jour installable par-dessus l'app : il faudrait désinstaller l'app (et perdre ses données).
 > Gardez-en une copie chiffrée hors de votre ordinateur.
+
+## Images du README
+
+Les images de `docs/images/` sont générées par `docs/images/source/` (HTML rendu par Playwright) :
+
+```bash
+cd docs/images/source && python3 gen.py && node shot.js
+```
 
 ## Fichiers exclus
 

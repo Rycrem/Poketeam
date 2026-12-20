@@ -1,0 +1,41 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{font-family:Roboto,"DejaVu Sans",sans-serif;color:#231919;background:#fff}
+.d{padding:28px;width:1000px;background:#fff}
+h2{font-size:20px;margin-bottom:18px;color:#7a1c1c}
+.box{border:2px solid #c62828;border-radius:12px;padding:12px 14px;background:#fff8f7}
+.box b{display:block;font-size:16px;margin-bottom:4px}.box div{font-size:13px;color:#534341;line-height:1.4}
+.grey{border-color:#455a64;background:#eef2f4}.blue{border-color:#1565c0;background:#eef4fc}.green{border-color:#2e7d32;background:#eef7ef}
+.arrow{text-align:center;font-size:13px;color:#534341;padding:6px 0}
+.arrow:before{content:"▼";display:block;font-size:18px;color:#857371}
+.row{display:flex;gap:16px;align-items:stretch}.row>*{flex:1}
+code{background:#f3e3e1;border-radius:4px;padding:0 4px;font-size:12px}
+.dash{border-style:dashed}
+.h{display:flex;align-items:center;justify-content:center;font-size:22px;color:#857371;flex:0 0 30px}
+</style></head><body>
+<div class="d" id="archi">
+<h2>Architecture des modules</h2>
+<div class="box"><b>app</b><div>Application Android : Jetpack Compose (Material 3), un seul <code>AppViewModel</code>, écrans Équipe, Types, Pokédex, Zones, Conseils, éditeur, historique, réglages.<br><code>data/</code> GameRepository, SaveRepository, BackupManager · <code>update/</code> UpdateManager (Releases GitHub)</div></div>
+<div class="arrow">ne dépend que du modèle commun <code>core/model</code> ; les jeux sont trouvés par ServiceLoader</div>
+<div class="row">
+<div class="box grey"><b>core</b><div>Kotlin/JVM pur, sans Android<br><code>nds/</code> ROM NDS, FNT/FAT, overlays, BLZ, NARC<br><code>text/</code> textes gen 4 · <code>pkm/</code> chiffrement, PID<br><code>analysis/</code> stats, équipe, conseils<br><code>edit/</code> annuler/rétablir, légalité<br><code>game/</code> <code>GameProfile</code>, <code>SaveParser</code>, <code>SaveWriter</code></div></div>
+<div class="h">◀</div>
+<div class="box blue"><b>games/platinum</b><div><code>PlatinumProfile</code>, <code>RenegadePlatinumProfile</code><br>Extraction de la ROM (types, Pokédex, zones, dresseurs, icônes)<br>Lecture et écriture de la save Platine (CRC-16-CCITT)<br>Déclaré dans <code>META-INF/services</code></div></div>
+<div class="h"></div>
+<div class="box blue dash"><b>games/&lt;autre jeu&gt;</b><div>Ajouter un jeu = un nouveau module qui implémente <code>GameProfile</code>.<br>Aucun changement dans l'UI.</div></div>
+</div></div>
+<div class="d" id="flux">
+<h2>Ce que fait l'app de votre ROM et de votre save</h2>
+<div class="row">
+<div><div class="box grey"><b>ROM (.nds)</b><div>Lue par accès aléatoire, jamais copiée ni stockée.</div></div>
+<div class="arrow">extraction (offsets retrouvés par signature)</div>
+<div class="box"><b>Données extraites</b><div>JSON (types, Pokédex, attaques, zones, champions) + planche d'icônes PNG, gardés dans l'app.</div></div></div>
+<div><div class="box grey"><b>Save (.sav / .dsv)</b><div>Choisie via le sélecteur de fichiers Android, relue à chaque changement.</div></div>
+<div class="arrow">copie automatique</div>
+<div class="box green"><b>backup_&lt;jeu&gt;_&lt;n&gt;</b><div>À l'ajout, à chaque changement détecté et avant chaque écriture. Restaurables depuis l'historique.</div></div></div>
+</div>
+<div class="arrow">les deux alimentent</div>
+<div class="row">
+<div class="box"><b>Analyse</b><div>Table des types, Pokédex, zones, faiblesses de l'équipe, conseils, prochain champion.</div></div>
+<div class="box"><b>Éditeur de save</b><div>Modifications avec annuler/rétablir, résumé avant → après, puis écriture et contrôle des checksums.</div></div>
+</div></div>
+</body></html>

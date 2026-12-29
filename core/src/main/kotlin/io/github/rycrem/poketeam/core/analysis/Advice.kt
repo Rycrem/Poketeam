@@ -112,8 +112,8 @@ object AdviceEngine {
             if (ab != null) lines += "Talent : ${ab.name} — ${ab.description.replace('\n', ' ')}"
             if (p.ability !in sp.abilities) warnings += "Talent inhabituel pour cette espèce."
             val hp = Stats.HIDDEN_POWER_TYPES[Stats.hiddenPowerIndex(p.ivs)]
-            val hpIdx = game.types.indexOfFirst { it.equals(hp, ignoreCase = true) }
-            lines += "Puissance Cachée : ${if (hpIdx >= 0) game.typeName(hpIdx) else hp} (${Stats.hiddenPowerPower(p.ivs)})"
+            // Les noms de types de la ROM peuvent être traduits : on passe par l'index standard.
+            lines += "Puissance Cachée : ${game.typeName(TypeChartFallback.NAMES.indexOf(hp))} (${Stats.hiddenPowerPower(p.ivs)})"
             val weakIvs = p.ivs.withIndex().filter { it.value < 10 && it.index != 0 }.map { Stats.STAT_NAMES[it.index] }
             if (weakIvs.isNotEmpty()) warnings += "IV faibles en ${weakIvs.joinToString(", ")}."
         } else {

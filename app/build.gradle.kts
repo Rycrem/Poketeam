@@ -86,6 +86,7 @@ dependencies {
     implementation(project(":core"))
     // Profils de jeu : ajouter un jeu = ajouter son module ici, sans toucher à l'UI
     implementation(project(":games:platinum"))
+    implementation(project(":games:odyssey"))
 
     val composeBom = platform("androidx.compose:compose-bom:2025.06.01")
     implementation(composeBom)

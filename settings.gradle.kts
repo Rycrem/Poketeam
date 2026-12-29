@@ -18,4 +18,5 @@ rootProject.name = "Poketeam"
 
 include(":core")
 include(":games:platinum")
+include(":games:odyssey")
 include(":app")

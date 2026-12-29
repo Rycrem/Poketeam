@@ -43,9 +43,9 @@ fun SetupScreen(ui: AppUi, actions: AppActions, vm: AppViewModel) {
             Text("Poketeam", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
             val ex = ui.extraction
             if (ex == null) {
-                Text("Choisissez la ROM (.nds) de votre jeu. Tout est extrait localement sur le téléphone ; la ROM n'est ni copiée ni envoyée.")
+                Text("Choisissez la ROM (.nds ou .gba) de votre jeu. Tout est extrait localement sur le téléphone ; la ROM n'est ni copiée ni envoyée.")
                 Text("Jeux pris en charge : " + GameRegistry.profiles.joinToString { it.displayName }, style = MaterialTheme.typography.bodySmall)
-                Button(onClick = actions.pickRom, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Choisir la ROM (.nds)") }
+                Button(onClick = actions.pickRom, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text("Choisir la ROM (.nds / .gba)") }
                 OutlinedButton(onClick = actions.pickSave, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
                     Text(if (ui.saveName != null) "Save : ${ui.saveName}" else "Choisir la save (.sav / .dsv) — facultatif")
                 }

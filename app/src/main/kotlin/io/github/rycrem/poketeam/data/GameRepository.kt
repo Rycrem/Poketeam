@@ -9,8 +9,8 @@ import io.github.rycrem.poketeam.core.game.GameProfile
 import io.github.rycrem.poketeam.core.game.GameRegistry
 import io.github.rycrem.poketeam.core.game.ProgressListener
 import io.github.rycrem.poketeam.core.io.FileChannelSource
+import io.github.rycrem.poketeam.core.io.GameRom
 import io.github.rycrem.poketeam.core.model.GameData
-import io.github.rycrem.poketeam.core.nds.NdsRom
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.io.FileInputStream
@@ -33,8 +33,12 @@ class GameRepository(private val context: Context) {
     fun extract(uri: Uri, progress: ProgressListener): ExtractionResult {
         val pfd = context.contentResolver.openFileDescriptor(uri, "r") ?: throw RomException("Impossible d'ouvrir la ROM")
         val channel = FileInputStream(pfd.fileDescriptor).channel
-        NdsRom(FileChannelSource(channel, pfd)).use { rom ->
-            if (rom.source.size < 0x200) throw RomException("Fichier trop petit pour être une ROM DS")
+        val source = FileChannelSource(channel, pfd)
+        if (source.size < 0x200) {
+            source.close()
+            throw RomException("Fichier trop petit pour être une ROM")
+        }
+        GameRom.open(source).use { rom ->
             val profile = GameRegistry.detect(rom)
                 ?: throw RomException("Jeu non pris en charge (code ${rom.gameCode}, « ${rom.gameTitle} »).")
             val result = profile.extract(rom, progress)

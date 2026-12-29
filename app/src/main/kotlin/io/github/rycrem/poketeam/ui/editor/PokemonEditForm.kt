@@ -89,7 +89,7 @@ fun PokemonEditForm(controller: EditorController, slot: Slot, ui: AppUi, legalit
                 }
             }
         }
-        TextInput("Surnom", p.nickname, enabled = !ro) { v -> update(p.copy(nickname = v.take(10), isNicknamed = !v.equals(game.speciesName(p.species), ignoreCase = false))) }
+        TextInput("Surnom", p.nickname, controller.writer::canEncode, enabled = !ro) { v -> update(p.copy(nickname = v.take(10), isNicknamed = !v.equals(game.speciesName(p.species), ignoreCase = false))) }
         Row {
             Box(Modifier.weight(1f)) { NumberInput("Niveau", p.level, 1..100, enabled = !ro) { update(PokemonEditing.withLevel(game, p, it)) } }
             Box(Modifier.weight(1f).padding(start = 8.dp)) { NumberInput("Bonheur", p.friendship, 0..255, enabled = !ro) { update(p.copy(friendship = it)) } }

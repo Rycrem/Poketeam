@@ -295,7 +295,7 @@ private fun TrainerTab(controller: EditorController) {
     val t = st.state.trainer
     val ro = controller.readOnly
     Column(Modifier.padding(12.dp).verticalScroll(rememberScrollState())) {
-        TextInput("Nom (7 caractères max.)", t.name, enabled = !ro) { v -> controller.updateTrainer(t.copy(name = v.take(7))) }
+        TextInput("Nom (7 caractères max.)", t.name, controller.writer::canEncode, enabled = !ro) { v -> controller.updateTrainer(t.copy(name = v.take(7))) }
         NumberInput("Argent (999 999 max.)", t.money.toInt(), 0..999_999, enabled = !ro) { controller.updateTrainer(t.copy(money = it.toLong())) }
         Row {
             Box(Modifier.weight(1f)) { NumberInput("Heures", t.playHours, 0..999, enabled = !ro) { controller.updateTrainer(t.copy(playHours = it)) } }
@@ -368,12 +368,12 @@ fun NumberInput(label: String, value: Int, range: IntRange, enabled: Boolean = t
 }
 
 @Composable
-fun TextInput(label: String, value: String, enabled: Boolean = true, onChange: (String) -> Unit) {
+fun TextInput(label: String, value: String, canEncode: (String) -> Boolean, enabled: Boolean = true, onChange: (String) -> Unit) {
     var text by remember(value) { mutableStateOf(value) }
-    val ok = io.github.rycrem.poketeam.core.text.Gen4Charset.canEncode(text)
+    val ok = canEncode(text)
     OutlinedTextField(
         value = text,
-        onValueChange = { v -> text = v; if (io.github.rycrem.poketeam.core.text.Gen4Charset.canEncode(v) && v.isNotEmpty()) onChange(v) },
+        onValueChange = { v -> text = v; if (canEncode(v) && v.isNotEmpty()) onChange(v) },
         label = { Text(label) },
         isError = !ok || text.isEmpty(),
         supportingText = { if (!ok) Text("Caractère non pris en charge par le jeu") },

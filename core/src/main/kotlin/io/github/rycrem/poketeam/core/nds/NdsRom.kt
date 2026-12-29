@@ -1,11 +1,11 @@
 package io.github.rycrem.poketeam.core.nds
 
 import io.github.rycrem.poketeam.core.io.ByteSource
+import io.github.rycrem.poketeam.core.io.GameRom
 import io.github.rycrem.poketeam.core.io.ascii
 import io.github.rycrem.poketeam.core.io.u16
 import io.github.rycrem.poketeam.core.io.u32
 import io.github.rycrem.poketeam.core.io.u8
-import java.io.Closeable
 
 /** Entrée de la table des overlays ARM9 (32 octets). */
 data class Overlay(val id: Int, val ramAddress: Long, val ramSize: Long, val fileId: Int, val compressed: Boolean)
@@ -15,10 +15,10 @@ data class Overlay(val id: Int, val ramAddress: Long, val ramSize: Long, val fil
  * 0x0C code jeu, 0x20 offset ARM9, 0x28 adresse RAM ARM9, 0x2C taille ARM9,
  * 0x40/0x44 FNT, 0x48/0x4C FAT, 0x50/0x54 table des overlays ARM9.
  */
-class NdsRom(val source: ByteSource) : Closeable {
+class NdsRom(override val source: ByteSource) : GameRom {
     val header: ByteArray = source.read(0, 0x200)
-    val gameTitle: String = header.ascii(0, 12).trimEnd('\u0000', ' ')
-    val gameCode: String = header.ascii(0x0C, 4)
+    override val gameTitle: String = header.ascii(0, 12).trimEnd('\u0000', ' ')
+    override val gameCode: String = header.ascii(0x0C, 4)
     val arm9Offset: Long = header.u32(0x20)
     val arm9RamAddress: Long = header.u32(0x28)
     val arm9Size: Int = header.u32(0x2C).toInt()
@@ -126,6 +126,4 @@ class NdsRom(val source: ByteSource) : Closeable {
         walk(0, "", 0)
         return result
     }
-
-    override fun close() = source.close()
 }

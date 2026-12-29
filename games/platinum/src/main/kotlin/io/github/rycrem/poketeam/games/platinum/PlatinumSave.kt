@@ -237,6 +237,8 @@ class PlatinumSaveWriter : SaveWriter {
     override fun normalize(pokemon: PokemonData, inParty: Boolean, game: GameData): PokemonData =
         PokemonEditing.normalize(game, pokemon, inParty)
 
+    override fun canEncode(text: String): Boolean = Gen4Charset.canEncode(text)
+
     override val boxCount: Int = L.BOX_COUNT
     override val boxSize: Int = L.BOX_SIZE
     // Sac : offsets des poches non validés sur une save réelle → désactivé.

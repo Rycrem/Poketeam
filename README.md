@@ -2,12 +2,16 @@
 
 ![Aperçu de Poketeam : écrans Équipe, Types, Conseils et Historique des saves](docs/images/apercu.jpg)
 
-Application Android (Kotlin + Jetpack Compose, Material 3) pour analyser les jeux Pokémon DS à partir
-de **votre** ROM et de **votre** save, entièrement en local, sans serveur.
+Application Android (Kotlin + Jetpack Compose, Material 3) pour analyser des jeux Pokémon DS et GBA à
+partir de **votre** ROM et de **votre** save, entièrement en local, sans serveur.
 
-Premier jeu pris en charge : **Pokémon Renegade Platinum** (ROM hack de Platine US, code `CPUE`).
-Platine US « vanilla » est aussi reconnu. L'interface est en français ; les noms tirés du jeu restent
-tels qu'ils sont dans la ROM (en anglais).
+Jeux pris en charge :
+
+- **Pokémon Renegade Platinum** (DS, ROM hack de Platine US, code `CPUE`) ; Platine US « vanilla » est
+  aussi reconnu.
+- **Pokémon Odyssey** (GBA, ROM hack de Rouge Feu US, code `BPRE`), testé avec la version française 4.1.39.
+
+L'interface est en français ; les noms tirés du jeu restent tels qu'ils sont dans la ROM.
 
 > Les écrans ci-dessus sont des maquettes fidèles à l'interface, remplies avec des données d'exemple
 > (l'app n'affiche rien sans votre ROM, qui ne peut pas être fournie ici).
@@ -16,8 +20,8 @@ tels qu'ils sont dans la ROM (en anglais).
 
 Téléchargez `app-<version>.apk` depuis la dernière
 [Release](https://github.com/Rycrem/Poketeam/releases/latest) et installez-le sur le téléphone
-(Android 8.0 ou plus). Au premier lancement, choisissez votre ROM (`.nds`) puis, si vous voulez, votre
-save (`.sav` ou `.dsv`). Les versions suivantes s'installent ensuite par la mise à jour automatique.
+(Android 8.0 ou plus). Au premier lancement, choisissez votre ROM (`.nds` ou `.gba`) puis, si vous
+voulez, votre save (`.sav`, `.dsv` ou `.srm`). Les versions suivantes s'installent ensuite par la mise à jour automatique.
 
 ## Fonctions
 
@@ -29,7 +33,8 @@ save (`.sav` ou `.dsv`). Les versions suivantes s'installent ensuite par la mise
 - **Équipe** : importée de la save ou saisie à la main ; tableau des forces/faiblesses par type
   attaquant et couverture offensive.
 - **Conseils** : faiblesses partagées, types d'attaque manquants, Pokémon capturables qui comblent les
-  trous, IV/nature/talent des membres, analyse du prochain champion d'arène (selon les badges).
+  trous, IV/nature/talent des membres, analyse du prochain champion d'arène (selon les badges ;
+  pas dans Odyssey, qui n'a pas d'arènes : ses badges sont les strates terminées).
 - **Éditeur de save** : Pokémon (espèce, forme, surnom, niveau, bonheur, objet, talent, attaques, PP,
   IV, EV, nature, chromatique), dresseur, boîtes (déplacer, copier, échanger, supprimer, ajouter),
   Pokédex. Annuler/rétablir, résumé avant → après, mode « légalité », contrôle après écriture.
@@ -52,8 +57,9 @@ La ROM n'est jamais copiée ni stockée : elle est lue par accès aléatoire (`P
 
 | Module | Contenu |
 | --- | --- |
-| `core` | Kotlin/JVM pur : lecture NDS (en-tête, FNT/FAT, overlays, BLZ), NARC, textes gen 4, chiffrement des Pokémon, PID, stats, analyse d'équipe, conseils, éditeur (annuler/rétablir, légalité), interface `GameProfile`, modèle commun. |
+| `core` | Kotlin/JVM pur : lecture NDS (en-tête, FNT/FAT, overlays, BLZ), NARC, ROM GBA, textes gen 3 et 4, chiffrement des Pokémon, PID, stats, analyse d'équipe, conseils, éditeur (annuler/rétablir, légalité), interface `GameProfile`, modèle commun. |
 | `games/platinum` | Profils `PlatinumProfile` et `RenegadePlatinumProfile` : extraction ROM, lecture/écriture de la save Platine (CRC-16-CCITT). |
+| `games/odyssey` | Profil `OdysseyProfile` : tables de la ROM suivies depuis les pointeurs du code de Rouge Feu, lecture/écriture de la save (secteurs de 4 Ko, Pokémon non chiffrés). |
 | `app` | Application Android (Compose, MVVM, coroutines/Flow, SAF, mise à jour). |
 
 L'UI ne dépend que du modèle commun (`core/model`). **Ajouter un jeu = ajouter un module** qui
@@ -83,7 +89,13 @@ Ils sont ignorés si `POKE_ROM` n'est pas définie, donc ils ne tournent qu'en l
 POKE_ROM=/chemin/renegade.nds POKE_SAV=/chemin/renegade.sav ./gradlew :games:platinum:test
 ```
 
-Ils vérifient : type 9 = FAIRY, talents de Bulbasaur, première équipe de Roark, stats recalculées
+Pour Odyssey :
+
+```bash
+ODYSSEY_ROM=/chemin/odyssey.gba ODYSSEY_SAV=/chemin/odyssey.sav ./gradlew :games:odyssey:test
+```
+
+Pour Platine, ils vérifient : type 9 = FAIRY, talents de Bulbasaur, première équipe de Roark, stats recalculées
 = stats stockées (±1), checksums des blocs, réécriture identique octet pour octet, et modifications
 relues correctement.
 
@@ -138,5 +150,5 @@ cd docs/images/source && python3 gen.py && node shot.js
 
 ## Fichiers exclus
 
-Le `.gitignore` exclut `*.nds`, `*.sav`, `*.dsv`, `*.ml*`, `*.jks` et `keystore.properties` : aucune
+Le `.gitignore` exclut `*.nds`, `*.gba`, `*.sav`, `*.srm`, `*.dsv`, `*.ml*`, `*.jks` et `keystore.properties` : aucune
 ROM, save ou clé ne doit être ajoutée au dépôt.

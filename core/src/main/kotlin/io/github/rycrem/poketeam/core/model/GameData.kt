@@ -36,6 +36,8 @@ data class GameData(
     val iconSize: Int = 32,
     val hasIcons: Boolean = false,
     val warnings: List<String> = emptyList(),
+    /** Numéro de Pokédex de chaque espèce, si différent de son index (gen 3) ; vide sinon. */
+    val dexNumbers: List<Int> = emptyList(),
 ) {
     val speciesCount: Int get() = species.size
 
@@ -154,7 +156,7 @@ enum class EncounterMethod(val label: String) {
     GRASS("Herbes"), SWARM("Essaim"), DAY("Jour"), NIGHT("Nuit"), RADAR("Poké Radar"),
     GBA_RUBY("Rubis (GBA)"), GBA_SAPPHIRE("Saphir (GBA)"), GBA_EMERALD("Émeraude (GBA)"),
     GBA_FIRERED("Rouge Feu (GBA)"), GBA_LEAFGREEN("Vert Feuille (GBA)"),
-    SURF("Surf"), OLD_ROD("Canne"), GOOD_ROD("Super Canne"), SUPER_ROD("Méga Canne"),
+    SURF("Surf"), OLD_ROD("Canne"), GOOD_ROD("Super Canne"), SUPER_ROD("Méga Canne"), ROCK_SMASH("Éclate-Roc"),
 }
 
 @Serializable
